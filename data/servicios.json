@@ -1,0 +1,54 @@
+{
+"rows": [
+{
+"mes": "2026-12",
+"servicio": "Luz del Sur (luz)",
+"monto": 135.9,
+"estado": "Pagado",
+"fecha": "2026-12-23",
+"nota": "Yape 11:53 p.m., op. 05281973"
+},
+{
+"mes": "2026-12",
+"servicio": "WIN (internet)",
+"monto": 138.9,
+"estado": "Pagado",
+"fecha": "2026-12-23",
+"nota": "Yape 11:52 p.m., op. 05182258"
+},
+{
+"mes": "2026-12",
+"servicio": "Entel (celular postpago)",
+"monto": 39.95,
+"estado": "Pagado",
+"fecha": "2026-12-23",
+"nota": "Yape 11:52 p.m., op. 05381893. A nombre de Fiorela: confirmar si es de la casa"
+},
+{
+"mes": "2026-12",
+"servicio": "Cálidda (gas)",
+"monto": 22.3,
+"estado": "Pagado",
+"fecha": "2026-12-23",
+"nota": "Yape 11:52 p.m., op. 01660611"
+},
+{
+"mes": "2026-12",
+"servicio": "Mantenimiento (incluye agua)",
+"monto": 216.46,
+"estado": "Pagado",
+"fecha": "2026-12-23",
+"nota": "Transferencia diferida Interbank a una cuenta BBVA, 11:50 p.m., op. 00684640"
+}
+],
+"meta": [
+{
+"label": "Fuente",
+"value": "Estado de cuenta BBVA Visa •0117 (corte 10/11/2026), Excel de control del 07/12/2026 y lo que Fiorela informa por chat"
+},
+{
+"label": "Generado con",
+"value": "build_data.py"
+}
+]
+}

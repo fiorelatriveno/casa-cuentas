@@ -1,0 +1,24 @@
+{
+"rows": [
+{
+"id": "F01",
+"ciclo_origen": "2026-11",
+"ciclo_aplica": "2026-12",
+"quien": "Fiorela",
+"moneda": "USD",
+"monto": 120.84,
+"detalle": "Pagaste el 07/12 (Interbank op. 01672452) la deuda en dólares de Casa (Pacífico + ChatGPT). Rubén ya la cubrió en soles y esos soles quedaron como saldo a favor en la tarjeta. Descontado en el reparto de la facturación 11 nov – 10 dic.",
+"estado": "Aplicado"
+}
+],
+"meta": [
+{
+"label": "Fuente",
+"value": "Estado de cuenta BBVA Visa •0117 (corte 10/11/2026), Excel de control del 07/12/2026 y lo que Fiorela informa por chat"
+},
+{
+"label": "Generado con",
+"value": "build_data.py"
+}
+]
+}

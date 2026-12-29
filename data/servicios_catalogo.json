@@ -1,0 +1,44 @@
+{
+"rows": [
+{
+"servicio": "Luz",
+"empresa": "Luz del Sur",
+"clave": "Luz del Sur (luz)",
+"confirmado": true
+},
+{
+"servicio": "Gas",
+"empresa": "Cálidda",
+"clave": "Cálidda (gas)",
+"confirmado": true
+},
+{
+"servicio": "Internet",
+"empresa": "WIN",
+"clave": "WIN (internet)",
+"confirmado": true
+},
+{
+"servicio": "Celular",
+"empresa": "Entel postpago",
+"clave": "Entel (celular postpago)",
+"confirmado": true
+},
+{
+"servicio": "Mantenimiento",
+"empresa": "Incluye el agua",
+"clave": "Mantenimiento (incluye agua)",
+"confirmado": true
+}
+],
+"meta": [
+{
+"label": "Fuente",
+"value": "Estado de cuenta BBVA Visa •0117 (corte 10/11/2026), Excel de control del 07/12/2026 y lo que Fiorela informa por chat"
+},
+{
+"label": "Generado con",
+"value": "build_data.py"
+}
+]
+}

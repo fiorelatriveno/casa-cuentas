@@ -1,0 +1,59 @@
+{
+"rows": [
+{
+"id": "R01",
+"ciclo": "2026-11",
+"fecha": "2026-12-07",
+"quien": "Rubén",
+"tipo": "deposito",
+"monto_pen": 1900.0,
+"detalle": "Adelanto; abonado a BBVA el 07/12 (BCP op. 04533630)"
+},
+{
+"id": "R02",
+"ciclo": "2026-11",
+"fecha": "2026-12-07",
+"quien": "Rubén",
+"tipo": "deposito",
+"monto_pen": 3036.0,
+"detalle": "Resto; abonado a BBVA el 07/12 (Interbank op. 01610046)"
+},
+{
+"id": "R03",
+"ciclo": "2026-11",
+"fecha": "2026-12-07",
+"quien": "Rubén",
+"tipo": "arrastre",
+"monto_pen": -19.86,
+"detalle": "S/ 19.86 del seguro de desgravamen se pasaron a la facturación de diciembre"
+},
+{
+"id": "R04",
+"ciclo": "2026-12",
+"fecha": "2026-12-07",
+"quien": "Rubén",
+"tipo": "arrastre",
+"monto_pen": 19.86,
+"detalle": "Incluye S/ 19.86 pendientes de noviembre (seguro de desgravamen)"
+},
+{
+"id": "R05",
+"ciclo": "2027-01",
+"fecha": "2026-12-14",
+"quien": "Rubén",
+"tipo": "deposito",
+"monto_pen": 52.0,
+"detalle": "Yape de RUBEN DARIO SEPULVEDA ALTAMIRANO por el pedido Rappi del 14/12 (S/51.80). Está en tu cuenta, no abonado a la tarjeta"
+}
+],
+"meta": [
+{
+"label": "Fuente",
+"value": "Estado de cuenta BBVA Visa •0117 (corte 10/11/2026), Excel de control del 07/12/2026 y lo que Fiorela informa por chat"
+},
+{
+"label": "Generado con",
+"value": "build_data.py"
+}
+]
+}

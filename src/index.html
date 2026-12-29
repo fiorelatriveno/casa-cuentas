@@ -1,0 +1,335 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="bb.css">
+
+<div class="bb">
+  <header class="bb-head" id="encabezado">
+    <div class="bb-head-txt">
+      <p class="bb-eyebrow">Fiorela · control del mes</p>
+      <h1 class="bb-title">Tarjeta, casa y familia</h1>
+      <p class="bb-sub">La tarjeta BBVA •0117, los S/ 2,500 de la casa y lo que te debe (o debes a) la familia.</p>
+    </div>
+  </header>
+
+  <nav class="bb-sects" role="tablist" aria-label="Secciones">
+    <button type="button" class="bb-sect-b is-on" role="tab" aria-selected="true" data-sec="tarjeta" aria-controls="tarjeta">
+      <span class="bb-sect-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v2h14V7zm0 6v4h14v-4zm2 1h4v2H7z"/></svg></span>
+      <span class="bb-sect-txt"><span class="bb-sect-t">Tarjeta de crédito</span><span class="bb-sect-s" data-draw="sec-sub" data-sec="tarjeta" data-source="bbva ciclos">—</span></span>
+    </button>
+    <button type="button" class="bb-sect-b" role="tab" aria-selected="false" data-sec="casa" aria-controls="casa">
+      <span class="bb-sect-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/></svg></span>
+      <span class="bb-sect-txt"><span class="bb-sect-t">Casa · S/ 2,500</span><span class="bb-sect-s" data-draw="sec-sub" data-sec="casa" data-source="casa_mes casa_check">—</span></span>
+    </button>
+    <button type="button" class="bb-sect-b" role="tab" aria-selected="false" data-sec="deudas" aria-controls="deudas">
+      <span class="bb-sect-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 3.1-6 7-6s7 2.7 7 6zm15 0c0-1.8-.7-3.4-1.9-4.6 3.4.2 6.9 1.9 6.9 4.6z"/></svg></span>
+      <span class="bb-sect-txt"><span class="bb-sect-t">Deudas de la familia</span><span class="bb-sect-s" data-draw="sec-sub" data-sec="deudas" data-source="fam_tot">—</span></span>
+    </button>
+  </nav>
+
+  <!-- ===================== SECCIÓN TARJETA ===================== -->
+  <section class="bb-sect" id="tarjeta" role="tabpanel" aria-label="Tarjeta de crédito">
+  <div class="bb-subbar">
+    <nav class="bb-tabs" role="tablist" aria-label="Tarjeta">
+    <button type="button" class="bb-tab is-on" role="tab" aria-selected="true" data-tab="resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg>Resumen</button>
+    <button type="button" class="bb-tab" role="tab" aria-selected="false" data-tab="movimientos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Movimientos</button>
+    <button type="button" class="bb-tab" role="tab" aria-selected="false" data-tab="categorias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2v20a10 10 0 0 1 0-20zm2 0v9h9a10 10 0 0 0-9-9zm0 11v9a10 10 0 0 0 9-9z"/></svg>Categorías</button>
+    <button type="button" class="bb-tab" role="tab" aria-selected="false" data-tab="pagos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zm2 2v2h14V8zm0 6v2h5v-2z"/></svg>Pagos BBVA</button>
+  </nav>
+    <div class="bb-cycles" id="facturaciones" role="group" aria-label="Facturación" data-draw="ciclos-pills" data-source="ciclos"></div>
+  </div>
+
+  <!-- ===================== RESUMEN ===================== -->
+  <section class="bb-panel" id="resumen" role="tabpanel">
+    <p class="bb-take" id="resumen-frase">En esta facturación la casa suma <b data-draw="kpi" data-fmt="pen" data-source="totales" data-field="pen" data-where="grupo=Casa" class="dash-skeleton">—</b> + <b data-draw="kpi" data-fmt="usd" data-source="totales" data-field="usd" data-where="grupo=Casa" class="dash-skeleton">—</b>, tus gastos personales <b data-draw="kpi" data-fmt="pen" data-source="totales" data-field="pen" data-where="grupo=Fiorela" class="dash-skeleton">—</b> + <b data-draw="kpi" data-fmt="usd" data-source="totales" data-field="usd" data-where="grupo=Fiorela" class="dash-skeleton">—</b> y lo prestado a la familia <b data-draw="kpi" data-fmt="pen" data-source="totales" data-field="pen" data-where="grupo=Préstamos" class="dash-skeleton">—</b> + <b data-draw="kpi" data-fmt="usd" data-source="totales" data-field="usd" data-where="grupo=Préstamos" class="dash-skeleton">—</b>. Cada moneda va por separado, como la cobra la tarjeta.</p>
+
+    <div class="bb-top">
+      <article class="bb-hero" id="proximo-pago" data-embeddable>
+        <div class="bb-hero-main" id="hero-fact">
+          <p class="bb-hero-k">Por pagar a BBVA</p>
+          <div class="bb-hero-amts">
+            <div class="bb-amt"><span class="bb-amt-cur">Soles</span><span class="bb-amt-v dash-skeleton" data-draw="kpi" data-fmt="pen" data-source="bbva" data-field="pendiente_pen" data-row="0">—</span></div>
+            <div class="bb-amt"><span class="bb-amt-cur">Dólares</span><span class="bb-amt-v dash-skeleton" data-draw="kpi" data-fmt="usd" data-source="bbva" data-field="pendiente_usd" data-row="0">—</span></div>
+          </div>
+          <p class="bb-hero-due" data-draw="hero-due" data-source="ciclos"></p>
+          <p class="bb-hero-min">Ya descontados los abonos hechos después del estado de cuenta. Paga justo esto, cada moneda en su moneda (al pagar dólares, elige recepción en US$): si pagas dólares de más, el banco los pasa a soles con su tipo de cambio. Confírmalo en la app antes de pagar.</p>
+        </div>
+        <div class="bb-hero-main" id="hero-curso" hidden>
+          <p class="bb-hero-k">Acumulado en la facturación en curso</p>
+          <div class="bb-hero-amts">
+            <div class="bb-amt"><span class="bb-amt-cur">Soles</span><span class="bb-amt-v dash-skeleton" data-draw="kpi" data-fmt="pen" data-source="acumulado" data-field="pen" data-row="0">—</span></div>
+            <div class="bb-amt"><span class="bb-amt-cur">Dólares</span><span class="bb-amt-v dash-skeleton" data-draw="kpi" data-fmt="usd" data-source="acumulado" data-field="usd" data-row="0">—</span></div>
+          </div>
+          <p class="bb-hero-due" data-draw="hero-due" data-source="ciclos"></p>
+          <p class="bb-hero-min">El monto a pagar llega con el estado de cuenta. Son <span data-draw="kpi" data-fmt="int" data-source="acumulado" data-field="n" data-row="0">—</span> movimientos netos de puntos.</p>
+        </div>
+        <div class="bb-ring" data-draw="hero-ring" data-source="ciclos" role="img" aria-label="Días que faltan para el pago o el cierre"></div>
+      </article>
+
+      <aside class="bb-alerts" id="avisos" aria-label="Avisos">
+        <h2 class="bb-h2">Para no olvidar</h2>
+        <ul class="bb-alert-list" data-draw="alertas" data-source="ciclos bbva por_devolver por_procesar por_verificar a_favor_tot reemb_tot totales ruben"></ul>
+      </aside>
+    </div>
+
+    <div class="bb-cards" id="tarjetas">
+      <button type="button" class="bb-card bb-gcard" id="card-casa" data-g="Casa" data-embeddable>
+        <span class="bb-gcard-top"><i class="bb-dot"></i><span class="bb-gcard-name">Casa</span><span class="bb-badge" data-draw="badge" data-source="estado_cards" data-field="estado" data-where="card=casa"></span></span>
+        <span class="bb-gcard-v dash-skeleton" data-draw="kpi" data-fmt="pen" data-source="totales" data-field="pen" data-where="grupo=Casa">—</span>
+        <span class="bb-gcard-v2" data-draw="kpi" data-fmt="usd" data-source="totales" data-field="usd" data-where="grupo=Casa">—</span>
+        <span class="bb-prog" data-draw="avance" data-g="Casa" data-source="avance"></span>
+        <span class="bb-gcard-foot">Lo cubre Rubén · ver movimientos →</span>
+      </button>
+      <button type="button" class="bb-card bb-gcard" id="card-fiorela" data-g="Fiorela" data-embeddable>
+        <span class="bb-gcard-top"><i class="bb-dot"></i><span class="bb-gcard-name">Fiorela</span><span class="bb-badge" data-draw="badge" data-source="estado_cards" data-field="estado" data-where="card=fiorela"></span></span>
+        <span class="bb-gcard-v dash-skeleton" data-draw="kpi" data-fmt="pen" data-source="totales" data-field="pen" data-where="grupo=Fiorela">—</span>
+        <span class="bb-gcard-v2" data-draw="kpi" data-fmt="usd" data-source="totales" data-field="usd" data-where="grupo=Fiorela">—</span>
+        <span class="bb-prog" data-draw="avance" data-g="Fiorela" data-source="avance"></span>
+        <span class="bb-gcard-foot">Lo pagas tú · ver movimientos →</span>
+      </button>
+      <button type="button" class="bb-card bb-gcard" id="card-prestamos" data-g="Préstamos" data-embeddable>
+        <span class="bb-gcard-top"><i class="bb-dot"></i><span class="bb-gcard-name">Préstamos</span><span class="bb-badge" data-draw="badge" data-source="estado_cards" data-field="estado" data-where="card=prestamos"></span></span>
+        <span class="bb-gcard-v dash-skeleton" data-draw="kpi" data-fmt="pen" data-source="totales" data-field="pen" data-where="grupo=Préstamos">—</span>
+        <span class="bb-gcard-v2" data-draw="kpi" data-fmt="usd" data-source="totales" data-field="usd" data-where="grupo=Préstamos">—</span>
+        <span class="bb-prog" data-draw="avance" data-g="Préstamos" data-source="avance"></span>
+        <span class="bb-gcard-foot">Te lo devuelven · ver movimientos →</span>
+      </button>
+      <div class="bb-card bb-gcard is-ruben" id="card-ruben" data-embeddable>
+        <span class="bb-gcard-top"><span class="bb-av" aria-hidden="true">R</span><span class="bb-gcard-name">Rubén debe depositar</span><span class="bb-badge" data-draw="badge" data-source="estado_cards" data-field="estado" data-where="card=ruben"></span></span>
+        <span class="bb-gcard-v dash-skeleton" data-draw="kpi" data-fmt="pen" data-source="ruben" data-field="por_depositar" data-row="0">—</span>
+        <span class="bb-gcard-v2" data-draw="kpi" data-fmt="usd" data-source="ruben" data-field="por_depositar_usd" data-row="0">—</span>
+        <span class="bb-gcard-foot">Gastos de Casa <span data-draw="kpi" data-fmt="pen" data-source="ruben" data-field="gastos_pen" data-row="0">—</span> + <span data-draw="kpi" data-fmt="usd" data-source="ruben" data-field="gastos_usd" data-row="0">—</span> · ya te dio <span data-draw="kpi" data-fmt="pen" data-source="ruben" data-field="aportes" data-row="0">—</span></span>
+      </div>
+    </div>
+
+    <section class="bb-sec bb-card" id="dia-a-dia" data-embeddable>
+      <div class="bb-sec-h">
+        <div>
+          <h2 class="bb-h2">Gasto día a día</h2>
+          <p class="bb-note">En soles equivalentes. Toca una barra para ver los movimientos de ese día.</p>
+        </div>
+        <div class="bb-legend" id="leyenda-dias" role="group" aria-label="Resaltar un grupo">
+          <button type="button" class="bb-lg" data-g="Casa" aria-pressed="false"><i class="bb-dot"></i>Casa</button>
+          <button type="button" class="bb-lg" data-g="Fiorela" aria-pressed="false"><i class="bb-dot"></i>Fiorela</button>
+          <button type="button" class="bb-lg" data-g="Préstamos" aria-pressed="false"><i class="bb-dot"></i>Préstamos</button>
+          <button type="button" class="bb-lg" data-g="Por asignar" aria-pressed="false"><i class="bb-dot"></i>Por asignar</button>
+        </div>
+      </div>
+      <div class="bb-days" data-draw="dias" data-source="por_dia" role="img" aria-label="Barras apiladas del gasto de cada día de la facturación, por grupo"></div>
+    </section>
+
+    <div class="bb-two">
+      <section class="bb-sec bb-card" id="quien-paga" data-embeddable>
+        <h2 class="bb-h2">¿Cuánto pone cada uno?</h2>
+        <p class="bb-note" data-draw="reparto-nota" data-source="ciclos"></p>
+        <div class="bb-payers" data-draw="pagadores" data-source="reparto"></div>
+      </section>
+
+      <section class="bb-sec bb-card" id="te-deben" data-embeddable>
+        <h2 class="bb-h2">Deudas de la familia</h2>
+        <p class="bb-note">Lo pendiente con tarjeta y con billetera. Toca una persona para ver el detalle.</p>
+        <div class="bb-debtors" data-draw="fam-resumen" data-source="fam_personas"></div>
+      </section>
+    </div>
+
+    <details class="bb-details" id="como-se-calcula">
+      <summary>Cómo se calculan los números</summary>
+      <ul>
+        <li><b>Casa</b>: supermercado, delivery, suscripciones del hogar, seguros, equipamiento del depa, Uber y cargos del banco. Lo cubre Rubén.</li>
+        <li><b>Fiorela</b>: tus compras personales. <b>Préstamos</b>: lo que compras para la familia u otras personas y luego te devuelven. <b>Por asignar</b>: movimientos que aún no sabemos de quién son.</li>
+        <li><b>Soles equivalentes</b>: los dólares se convierten con un tipo de cambio de referencia (S/1,106.99 ÷ US$317.10 ≈ 3.49). El banco puede usar otro.</li>
+        <li><b>Abonado</b>: el consumo ya se pagó a la tarjeta, con dinero o con puntos.</li>
+        <li><b>Rubén debe depositar</b> = gastos de Casa en soles equivalentes, más o menos lo que se pasa de una facturación a otra, menos lo que ya te depositó.</li>
+        <li><b>Por pagar a BBVA</b> = saldo que mostraba la app el día de la consulta − abonos hechos después. Confírmalo en la app antes de pagar.</li>
+        <li><b>¿Cuánto pone cada uno?</b> En la facturación en curso es una estimación con lo registrado hasta hoy.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ===================== MOVIMIENTOS ===================== -->
+  <section class="bb-panel" id="movimientos" role="tabpanel" hidden>
+    <section class="bb-sec" id="mov-tabla">
+      <div class="bb-filters">
+        <div class="bb-seg" id="filtro-grupo" role="group" aria-label="Grupo" data-draw="seg-grupo" data-source="movimientos"></div>
+        <div class="bb-filters-row">
+          <label class="bb-searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><input type="search" class="bb-search" id="bb-buscar" placeholder="Buscar comercio, detalle, persona o nota…" aria-label="Buscar movimientos"></label>
+          <select class="dash-select bb-fsel" data-draw="colfilter" data-col="categoria" data-source="movimientos" aria-label="Filtrar categoría"></select>
+          <select class="dash-select bb-fsel" data-draw="colfilter" data-col="moneda" data-source="movimientos" aria-label="Filtrar moneda"></select>
+          <button type="button" class="bb-toggle" id="solo-pend" aria-pressed="false">Solo pendientes de abonar</button>
+          <button type="button" class="bb-btn" id="bb-limpiar">Quitar filtros</button>
+        </div>
+        <div class="bb-active" data-draw="filtros-activos" aria-live="polite"></div>
+      </div>
+      <div class="bb-sumbar" id="mov-suma">
+        <div><span class="bb-sumk">Movimientos</span><b data-draw="kpi" data-fmt="int" data-source="mov_total" data-field="n" data-row="0">—</b></div>
+        <div><span class="bb-sumk">Total</span><b data-draw="kpi" data-fmt="pen" data-source="mov_total" data-field="pen" data-row="0">—</b><b data-draw="kpi" data-fmt="usd" data-source="mov_total" data-field="usd" data-row="0">—</b></div>
+        <div><span class="bb-sumk">Pendiente de abonar</span><b class="is-warn" data-draw="kpi" data-fmt="pen" data-source="mov_total" data-field="pend_pen" data-row="0">—</b><b class="is-warn" data-draw="kpi" data-fmt="usd" data-source="mov_total" data-field="pend_usd" data-row="0">—</b></div>
+      </div>
+      <div class="bb-tw">
+        <table class="bb-t bb-tmov" data-source="movimientos" data-row-key="id">
+          <thead><tr>
+            <th data-field="fecha"><button type="button" class="bb-sort" data-sort="fecha">Fecha</button></th>
+            <th data-field="comercio">Comercio y detalle</th>
+            <th data-field="grupo">Grupo</th>
+            <th data-field="categoria" class="bb-hide-s">Categoría</th>
+            <th data-field="neto" class="n"><button type="button" class="bb-sort" data-sort="neto">Monto</button></th>
+            <th data-field="abonado">Estado</th>
+          </tr></thead>
+          <tbody data-draw="tabla"></tbody>
+        </table>
+      </div>
+      <p class="bb-note">Toca un movimiento para ver su nota y cómo se pagó.</p>
+    </section>
+  </section>
+
+  <!-- ===================== POR CATEGORÍA ===================== -->
+  <section class="bb-panel" id="categorias" role="tabpanel" hidden>
+    <section class="bb-sec" id="cat-sec">
+      <div class="bb-seg" id="filtro-cat" role="group" aria-label="Filtrar por grupo">
+        <button type="button" class="bb-segb is-on" data-g-cat="">Todos</button>
+        <button type="button" class="bb-segb" data-g-cat="Casa"><i class="bb-dot" data-g="Casa"></i>Casa</button>
+        <button type="button" class="bb-segb" data-g-cat="Fiorela"><i class="bb-dot" data-g="Fiorela"></i>Fiorela</button>
+        <button type="button" class="bb-segb" data-g-cat="Préstamos"><i class="bb-dot" data-g="Préstamos"></i>Préstamos</button>
+        <button type="button" class="bb-segb" data-g-cat="Por asignar"><i class="bb-dot" data-g="Por asignar"></i>Por asignar</button>
+      </div>
+      <p class="bb-note">Total del filtro: <b data-draw="kpi" data-fmt="pen" data-source="cat_resumen" data-field="total" data-row="0">—</b> en soles equivalentes, en <b data-draw="kpi" data-fmt="int" data-source="cat_resumen" data-field="n" data-row="0">—</b> categorías. Toca una categoría para ver sus movimientos.</p>
+      <div class="bb-cat-grid">
+        <section class="bb-card bb-sec" id="cat-dona" data-embeddable>
+          <h2 class="bb-h2">Peso de cada categoría</h2>
+          <div class="bb-donut" data-draw="donut" data-source="cat_tot" role="img" aria-label="Gráfico de dona con el peso de cada categoría en el gasto del grupo elegido"></div>
+        </section>
+        <section class="bb-card bb-sec" id="cat-barras" data-embeddable>
+          <h2 class="bb-h2">Monto por categoría y grupo</h2>
+          <div class="bb-cats" data-draw="cats" data-source="cat_sel cat_tot" role="img" aria-label="Barras de gasto por categoría, divididas por grupo"></div>
+        </section>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== PAGOS BBVA ===================== -->
+  <section class="bb-panel" id="pagos" role="tabpanel" hidden>
+    <section class="bb-sec" id="pagos-sec">
+      <div class="bb-mini">
+        <div class="bb-card bb-kpi"><span class="bb-kpi-k">Abonado en soles</span><span class="bb-kpi-v" data-draw="kpi" data-fmt="pen" data-source="abonos_tot" data-field="total" data-where="moneda=PEN">—</span></div>
+        <div class="bb-card bb-kpi"><span class="bb-kpi-k">Abonado en dólares</span><span class="bb-kpi-v" data-draw="kpi" data-fmt="usd" data-source="abonos_tot" data-field="total" data-where="moneda=USD">—</span></div>
+        <div class="bb-card bb-kpi is-key"><span class="bb-kpi-k">Por pagar <span class="bb-badge" data-draw="badge" data-source="estado_cards" data-field="estado" data-where="card=bbva"></span></span><span class="bb-kpi-v" data-draw="kpi" data-fmt="pen" data-source="bbva" data-field="pendiente_pen" data-row="0">—</span><span class="bb-kpi-v2" data-draw="kpi" data-fmt="usd" data-source="bbva" data-field="pendiente_usd" data-row="0">—</span></div>
+      </div>
+
+      <section class="bb-card bb-sec" id="puntos" data-embeddable>
+        <h2 class="bb-h2">Pagos con puntos</h2>
+        <p class="bb-note">Cada canje debe figurar en el estado de cuenta. Si uno no aparece, reclama al banco.</p>
+        <div class="bb-points" data-draw="puntos" data-source="abonos"></div>
+      </section>
+
+      <section class="bb-sec" id="abonos-sec">
+        <h2 class="bb-h2">Todos los abonos de la facturación</h2>
+        <div class="bb-tw">
+          <table class="bb-t" data-source="abonos" data-row-key="id">
+            <thead><tr>
+              <th data-field="fecha">Fecha</th>
+              <th data-field="moneda">Moneda</th>
+              <th data-field="monto" class="n">Importe</th>
+              <th data-field="motivo">Motivo</th>
+              <th data-field="documento" class="bb-hide-s">Documento</th>
+              <th data-field="confirmacion">Confirmación</th>
+              <th data-field="notas" class="bb-hide-s">Notas</th>
+            </tr></thead>
+            <tbody data-draw="tabla-abonos"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </section>
+
+  </section>
+
+  <!-- ===================== SECCIÓN CASA ===================== -->
+  <section class="bb-sect" id="casa" role="tabpanel" aria-label="Casa" hidden>
+    <div class="bb-sect-h">
+      <div>
+        <h2 class="bb-h1">Casa · <span data-draw="cm-campo" data-campo="nombre" data-source="casa_mes">—</span></h2>
+        <p class="bb-note">Rubén deposita <b data-draw="cm-campo" data-campo="base" data-fmt="pen" data-source="casa_mes">—</b> para los servicios. Con lo que sobra pagas la parte de la casa en la tarjeta y la diferencia se la pides como adicional. Cada mes junta los servicios de ese mes y la tarjeta que cierra ese mes (diciembre = cierre del 10/12, que se paga el 05/01).</p>
+      </div>
+      <div class="bb-cycles" id="casa-meses" role="group" aria-label="Mes" data-draw="casa-pills" data-source="casa_meses ciclos"></div>
+    </div>
+
+    <div class="bb-two bb-two-wide">
+      <section class="bb-card bb-sec" id="cm-pagos" data-embeddable>
+        <div class="bb-sec-h">
+          <div>
+            <h2 class="bb-h2">Pagos del mes</h2>
+            <p class="bb-note">Lo que ya se pagó y lo que falta. Mándame cada voucher y lo marco.</p>
+          </div>
+          <span class="bb-chip" data-draw="cm-avance" data-source="casa_check"></span>
+        </div>
+        <div class="bb-prog" aria-hidden="true"><div class="bb-prog-bar"><i data-draw="cm-barra" data-source="casa_check"></i></div></div>
+        <div class="bb-svc" data-draw="cm-check" data-source="casa_check"></div>
+      </section>
+      <div class="bb-stack">
+
+        <article class="bb-card bb-cm-ask" id="cm-pedir" data-embeddable>
+          <p class="bb-hero-k" data-draw="cm-titulo" data-source="casa_mes">Lo que queda del depósito</p>
+          <div class="bb-cm-two">
+            <div class="bb-amt"><span class="bb-amt-cur" data-draw="cm-lsol" data-source="casa_mes">Soles</span><span class="bb-amt-v dash-skeleton" data-draw="cm-campo" data-campo="saldo_abs" data-fmt="pen" data-source="casa_mes">—</span></div>
+            <div class="bb-amt"><span class="bb-amt-cur">Dólares por pagar en la tarjeta</span><span class="bb-amt-v dash-skeleton" data-draw="cm-campo" data-campo="dolares" data-fmt="usd" data-source="casa_mes">—</span></div>
+          </div>
+          <p class="bb-note" data-draw="cm-explica" data-source="casa_mes"></p>
+          <div class="bb-cm-actions">
+            <button type="button" class="bb-btn bb-btn-main" id="cm-copiar">Copiar mensaje para Rubén</button>
+            <span class="bb-note" id="cm-copiado" hidden>¡Copiado!</span>
+          </div>
+        </article>
+
+        <section class="bb-card bb-sec" id="cm-cascada" data-embeddable>
+          <h2 class="bb-h2">Cómo se usa el depósito</h2>
+          <p class="bb-note">Solo soles: el depósito, los servicios y la parte en soles de la tarjeta. Los dólares se pagan aparte, en dólares.</p>
+          <div class="bb-cm-flow" data-draw="cm-flujo" data-source="casa_mes" role="img" aria-label="Cascada en soles: depósito base, menos servicios, menos la parte de Casa en soles de la tarjeta, igual a lo que sobra o falta"></div>
+        </section>
+            </div>
+    </div>
+
+    <section class="bb-card bb-sec" id="cm-evolutivo" data-embeddable>
+      <div class="bb-sec-h">
+        <div>
+          <h2 class="bb-h2">Evolutivo mes a mes</h2>
+          <p class="bb-note">Cuánto se paga cada mes por cada cosa. Elige un servicio o una categoría de la tarjeta. Cada moneda va aparte.</p>
+        </div>
+      </div>
+      <div class="bb-seg" id="evol-sel" role="group" aria-label="Qué ver" data-draw="evol-sel" data-source="casa_evol"></div>
+      <div class="bb-evol" data-draw="evol-chart" data-source="casa_evol" role="img" aria-label="Barras por mes del gasto elegido"></div>
+      <details class="bb-details" id="evol-tabla" open>
+        <summary>Todo junto, mes a mes</summary>
+        <div class="bb-tw"><table class="bb-t bb-matrix" data-source="casa_evol" data-row-key="key"><thead data-draw="evol-head" data-source="casa_evol"></thead><tbody data-draw="evol-body" data-source="casa_evol"></tbody></table></div>
+      </details>
+    </section>
+
+    <section class="bb-card bb-sec" id="cm-extras" data-embeddable>
+          <h2 class="bb-h2">Gastos grandes de la casa en la tarjeta</h2>
+          <p class="bb-note">Compras de la casa de S/ 300 o US$ 100 o más en esta facturación: explican por qué se pide un adicional.</p>
+          <div class="bb-svc" data-draw="cm-extras" data-source="movimientos"></div>
+        </section>
+  </section>
+
+  <!-- ===================== SECCIÓN DEUDAS ===================== -->
+  <section class="bb-sect" id="deudas" role="tabpanel" aria-label="Deudas de la familia" hidden>
+    <div class="bb-sect-h">
+      <div>
+        <h2 class="bb-h1">Deudas de la familia</h2>
+        <p class="bb-note">Todo lo que prestas, con la tarjeta o con tu billetera (Yape, Plin, transferencias), y lo que tú debes. Es lo mismo que tu hoja “Deudas familiares”: lo mantengo igual en los dos lados.</p>
+      </div>
+    </div>
+    <div class="bb-mini">
+      <div class="bb-card bb-kpi is-key"><span class="bb-kpi-k">Te deben</span><span class="bb-kpi-v" data-draw="kpi" data-fmt="pen" data-source="fam_tot" data-field="te_pen">—</span><span class="bb-kpi-v2" data-draw="kpi" data-fmt="usd" data-source="fam_tot" data-field="te_usd">—</span></div>
+      <div class="bb-card bb-kpi is-bad"><span class="bb-kpi-k">Tú debes</span><span class="bb-kpi-v" data-draw="kpi" data-fmt="pen" data-source="fam_tot" data-field="tu_pen">—</span><span class="bb-kpi-v2" data-draw="kpi" data-fmt="usd" data-source="fam_tot" data-field="tu_usd">—</span></div>
+      <div class="bb-card bb-kpi"><span class="bb-kpi-k">Te devolvieron, falta abonar a la tarjeta</span><span class="bb-kpi-v" data-draw="kpi" data-fmt="pen" data-source="fam_tot" data-field="abonar_pen">—</span><span class="bb-kpi-s">Compras con tarjeta que ya te pagaron a tu cuenta</span></div>
+    </div>
+    <div class="bb-people" data-draw="fam-personas" data-source="fam_personas"></div>
+    <div class="bb-filters bb-fam-f">
+      <div class="bb-seg" role="group" aria-label="Estado" data-draw="fam-seg" data-param="d_estado" data-source="familia"></div>
+      <div class="bb-seg" role="group" aria-label="Cómo se pagó" data-draw="fam-seg" data-param="d_medio" data-source="familia"></div>
+    </div>
+    <div class="bb-fam" data-draw="fam-lista" data-source="fam_lista"></div>
+  </section>
+</div>
+
+<script src="bb-calcs.js"></script>
+<script src="bb-app.js"></script>
